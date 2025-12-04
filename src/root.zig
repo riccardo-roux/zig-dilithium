@@ -21,7 +21,7 @@ pub fn sign(signature: *[SIGNATURE_LEN]u8, data: []const u8, sk: *const [SECRET_
     if (signature.len != signature_len) return error.DilithiumSignatureLengthMismatch;
 }
 
-pub fn verify(signature: *const [SIGNATURE_LEN]u8, data: []const u8, pk: *[PUBKEY_LEN]u8) !void {
+pub fn verify(signature: *const [SIGNATURE_LEN]u8, data: []const u8, pk: *const [PUBKEY_LEN]u8) !void {
     const res = c.pqcrystals_dilithium5_ref_verify(signature, signature.len, data.ptr, data.len, undefined, 0, pk);
 
     if (res != 0) return error.DilithiumVerifyError;
