@@ -4,6 +4,12 @@ pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
 
+    const files: []const []const u8 = if (target.result.cpu.arch.isWasm()) &.{
+        "sign.c", "packing.c", "polyvec.c", "poly.c", "ntt.c", "reduce.c", "rounding.c", "fips202.c", "symmetric-shake.c",
+    } else &.{
+        "sign.c", "packing.c", "polyvec.c", "poly.c", "ntt.c", "reduce.c", "rounding.c", "randombytes.c", "fips202.c", "symmetric-shake.c",
+    };
+
     const mod = b.addModule("zig_dilithium", .{
         .root_source_file = b.path("src/root.zig"),
         .target = target,
@@ -13,9 +19,7 @@ pub fn build(b: *std.Build) void {
 
     const dilithium = b.dependency("dilithium", .{});
 
-    mod.addCSourceFiles(.{ .root = dilithium.path("ref"), .files = &.{
-        "sign.c", "packing.c", "polyvec.c", "poly.c", "ntt.c", "reduce.c", "rounding.c", "randombytes.c", "fips202.c", "symmetric-shake.c",
-    } });
+    mod.addCSourceFiles(.{ .root = dilithium.path("ref"), .files = files });
 
     mod.addCMacro("DILITHIUM_MODE", "5");
 
