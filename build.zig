@@ -4,11 +4,7 @@ pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
 
-    const files: []const []const u8 = if (target.result.cpu.arch.isWasm()) &.{
-        "sign.c", "packing.c", "polyvec.c", "poly.c", "ntt.c", "reduce.c", "rounding.c", "fips202.c", "symmetric-shake.c",
-    } else &.{
-        "sign.c", "packing.c", "polyvec.c", "poly.c", "ntt.c", "reduce.c", "rounding.c", "randombytes.c", "fips202.c", "symmetric-shake.c",
-    };
+    const files: []const []const u8 = &.{ "sign.c", "packing.c", "polyvec.c", "poly.c", "ntt.c", "reduce.c", "rounding.c", "fips202.c", "symmetric-shake.c" };
 
     const mod = b.addModule("zig_dilithium", .{
         .root_source_file = b.path("src/root.zig"),
