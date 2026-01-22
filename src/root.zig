@@ -28,6 +28,18 @@ pub fn verify(signature: *const [SIGNATURE_LEN]u8, data: []const u8, pk: *const 
 }
 
 test {
+    const test_utils = struct {
+        pub fn nonWasmRandomBytes(buf: [*]u8, len: usize) callconv(.c) void {
+            std.crypto.random.bytes(buf[0..len]);
+        }
+    };
+
+    comptime {
+        if (!@import("builtin").cpu.arch.isWasm()) {
+            @export(&test_utils.nonWasmRandomBytes, .{ .name = "randombytes" });
+        }
+    }
+
     var pk: [PUBKEY_LEN]u8 = undefined;
     var sk: [SECRET_KEY_LEN]u8 = undefined;
 
